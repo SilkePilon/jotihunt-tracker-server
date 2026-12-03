@@ -109,7 +109,7 @@ describe("devices", () => {
   test("device token carries did and kind and expires in 30 days", async () => {
     const user = await createUser();
     const token = signDeviceToken(user, "dev-1");
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { did: string; kind: string; exp: number; iat: number };
+    const decoded = jwt.verify(token, process.env.JWT_SECRET!, { algorithms: ["HS256"] }) as { did: string; kind: string; exp: number; iat: number };
     expect(decoded.did).toBe("dev-1");
     expect(decoded.kind).toBe("device");
     expect(decoded.exp - decoded.iat).toBe(30 * 24 * 60 * 60);
