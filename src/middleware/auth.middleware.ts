@@ -29,7 +29,7 @@ export default async function verifyToken(req: Request, res: Response, next: Nex
 
   let decoded: TokenPayload;
   try {
-    decoded = jwt.verify(token, process.env.JWT_SECRET!) as TokenPayload;
+    decoded = jwt.verify(token, process.env.JWT_SECRET!, { algorithms: ["HS256"] }) as TokenPayload;
   } catch {
     return denied(res);
   }

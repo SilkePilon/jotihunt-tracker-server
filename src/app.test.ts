@@ -58,6 +58,8 @@ describe("auth middleware", () => {
     expect((await request("/markers", { token: sign({ sid: "not-an-object-id" }) })).status).toBe(401);
     expect((await request("/markers", { token: sign({ sid: { $ne: null } }) })).status).toBe(401);
     expect((await request("/markers", { token: sign({ sid: String(new mongoose.Types.ObjectId()) }) })).status).toBe(401);
+    // Valid session and secret, but not HS256: only the pinned algorithm is accepted
+    expect((await request("/markers", { token: sign({ sid }, { algorithm: "HS512", expiresIn: "36h" }) })).status).toBe(401);
   });
 
   test("a revoked or expired session gets 401; a deleted user too", async () => {

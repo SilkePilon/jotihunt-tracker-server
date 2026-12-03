@@ -18,7 +18,7 @@ const flush = () => new Promise((resolve) => setTimeout(resolve, 50));
 describe("sessions", () => {
   test("the token is a JWT with sid and kind web, valid a year", async () => {
     const { token, sessionId } = await createSession(userId, { label: "Firefox op Linux", via: "passkey" }, t0);
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { sid: string; kind: string; exp: number; iat: number };
+    const decoded = jwt.verify(token, process.env.JWT_SECRET!, { algorithms: ["HS256"] }) as { sid: string; kind: string; exp: number; iat: number };
     expect(decoded.sid).toBe(sessionId);
     expect(decoded.kind).toBe("web");
     expect(decoded.exp - decoded.iat).toBe(365 * 24 * 60 * 60);
